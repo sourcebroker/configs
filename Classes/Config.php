@@ -97,7 +97,7 @@ class Config
      */
     public static function loadConfigurationFromEnvironment(): self
     {
-        foreach ($_ENV as $name => $value) {
+        foreach (array_merge(getenv(), $_ENV) as $name => $value) {
             if (strpos($name, 'TYPO3__') !== 0) {
                 continue;
             }
